@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/check-links.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/relative-assets.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
