@@ -13,7 +13,7 @@
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
     # Keep the page and its link list out of search engines.
-    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
 </IfModule>
 
 # Always check for a new page after a deploy. (Files in _astro/ have their own rule.)
@@ -24,3 +24,12 @@
 </IfModule>
 
 DirectoryIndex index.html
+
+# Turn away known AI crawlers and SEO scrapers, even if they ignore robots.txt.
+# They get a 403 for everything except robots.txt itself.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !/robots\.txt$
+    RewriteCond %{HTTP_USER_AGENT} (GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|PerplexityBot|Perplexity-User|Bytespider|Amazonbot|meta-externalagent|meta-externalfetcher|FacebookBot|Diffbot|cohere-ai|cohere-training-data-crawler|YouBot|Timpibot|ImagesiftBot|omgili|AI2Bot|Ai2Bot-Dolma|DuckAssistBot|PetalBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|BLEXBot|Scrapy) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>

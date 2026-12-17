@@ -386,6 +386,20 @@ kbd {
 }
 
 /* =========================================================
+   LINK TEXT: Atkinson Hyperlegible Next, built for easy reading.
+   Section headers keep the condensed WeatherStar font; Phosphor keeps its terminal font.
+   ========================================================= */
+:root { --font-links: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+
+[data-theme="weatherstar"] .link,
+[data-theme="daylight"] .link {
+    font-family: var(--font-links);
+    font-size: 1rem;
+    font-weight: 500;
+}
+[data-theme="weatherstar"] .link-name { text-shadow: 1px 1px 0 rgba(0, 0, 0, .55); }
+
+/* =========================================================
    DESKTOP: everything fits in one screen, no page scrolling.
    Weather on the left (sized from the window height), links on the right
    flowing into as many columns as fit.

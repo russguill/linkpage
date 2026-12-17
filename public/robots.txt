@@ -1,0 +1,10 @@
+# This is a private start page. Please don't crawl, index, or train on it.
+User-agent: *
+Disallow: /
+
+# AI training opt-out tokens (these names only work in robots.txt)
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
