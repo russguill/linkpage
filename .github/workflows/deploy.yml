@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: connect to Hostrocket and list what would change, but don't upload anything"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy
@@ -56,3 +61,24 @@ jobs:
           port: ${{ vars.FTP_PORT || 21 }}
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          log-level: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && 'verbose' || 'standard' }}
+
+      # Optional: set a SITE_URL variable (e.g. https://example.com/links/) and every
+      # deploy finishes by loading the live page to make sure it's really there.
+      - name: Check the live page
+        if: env.HAS_FTP == 'true' && vars.SITE_URL != '' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          sleep 5
+          headers=$(mktemp); body=$(mktemp)
+          code=$(curl -sS -L -o "$body" -D "$headers" -w '%{http_code}' "$SITE_URL")
+          echo "HTTP status: $code"
+          [ "$code" = "200" ] || { echo "::error::$SITE_URL returned $code"; exit 1; }
+          grep -q '<title>Weather Command</title>' "$body" || { echo "::error::The page loaded, but it isn't the new start page. Check FTP_SERVER_DIR and BASE_PATH."; exit 1; }
+          links=$(grep -o 'class="link"' "$body" | wc -l)
+          echo "Links on the live page: $links"
+          for h in strict-transport-security content-security-policy x-frame-options x-content-type-options referrer-policy permissions-policy; do
+            if grep -qi "^$h:" "$headers"; then echo "  ✓ $h"; else echo "::warning::Missing security header: $h"; fi
+          done

@@ -47,10 +47,17 @@ In the repo, go to **Settings > Secrets and variables > Actions**.
 | `BASE_PATH` | If the page lives in a subfolder of the site, e.g. `/links/`. Leave unset if it's at the site root. |
 | `FTP_PROTOCOL` | Defaults to `ftps` (encrypted). Set to `ftp` only if the upload fails with a certificate error. |
 | `FTP_PORT` | Defaults to `21`. |
+| `SITE_URL` | The page's full address, e.g. `https://yourdomain.com/links/`. Turns on the after-deploy check. |
 
 Tip: in DirectAdmin, make a separate FTP account that can only reach this page's folder, and use that here.
 
 Then open the **Actions** tab, pick **Deploy to Hostrocket**, and click **Run workflow**.
+
+## Testing a deploy
+
+1. **Dry run:** Actions → Deploy to Hostrocket → Run workflow → tick **Dry run** → Run. It builds the site, signs in to Hostrocket, and lists every file it *would* upload, without changing anything.
+2. **Test folder:** point `FTP_SERVER_DIR` (and `BASE_PATH`, if needed) at a throwaway folder such as `public_html/linkpage-test/`, run the workflow for real, and open that folder's address in a browser. When it looks right, change the variables to the real folder and run it again.
+3. **Automatic check:** add a `SITE_URL` variable with the page's full address. After each upload, the workflow loads the live page, confirms it's the new one, counts the links, and checks for all six security headers.
 
 ## Working on it locally
 
