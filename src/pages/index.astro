@@ -1,0 +1,135 @@
+---
+import links from '../data/links.json';
+import { OWNER, PLACE, RADAR_STATION, weatherStarUrl } from '../config';
+import '../styles/dashboard.css';
+
+type Link = { name: string; url: string };
+type Section = { title: string; links: Link[] };
+const sections = links as Section[];
+
+const hostOf = (url: string) => {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
+const favicon = (url: string) =>
+    `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostOf(url))}&sz=64`;
+const initial = (name: string) => name.trim().charAt(0).toUpperCase() || '?';
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="weatherstar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Weather Command</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=VT323&display=swap">
+</head>
+<body data-owner={OWNER}>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="greeting" id="greeting">Hello, {OWNER}</div>
+        <div class="date-line" id="date-line"></div>
+    </div>
+    <div class="clocks">
+        <div class="clock">
+            <span class="clock-label">Lincoln</span>
+            <span class="clock-time" id="local-clock">--:--</span>
+        </div>
+        <div class="clock">
+            <span class="clock-label">Zulu</span>
+            <span class="clock-time" id="utc-clock">--:--Z</span>
+        </div>
+    </div>
+    <label class="search">
+        <span class="search-key" aria-hidden="true">/</span>
+        <input id="search" type="search" placeholder="Jump to a site…" autocomplete="off" spellcheck="false" aria-label="Search your links">
+    </label>
+</header>
+
+<div class="crawl" role="status" aria-live="polite">
+    <span class="crawl-tag" id="crawl-tag">NWS</span>
+    <div class="crawl-track"><span class="crawl-text" id="crawl-text">Checking for active alerts near {PLACE}…</span></div>
+</div>
+
+<main class="container">
+    <section class="weather-deck" id="weather-deck" aria-label="Weather">
+        <div class="panel ws-panel">
+            <div class="panel-header">
+                <span>WeatherStar</span>
+                <div class="panel-actions">
+                    <a class="chip" href={weatherStarUrl(false)} target="_blank" rel="noopener">Pop out ↗</a>
+                    <button class="chip" type="button" data-action="toggle-weather" id="weather-toggle">Hide</button>
+                </div>
+            </div>
+            <div class="ws-frame">
+                <iframe
+                    id="ws-iframe"
+                    src={weatherStarUrl(true)}
+                    data-src={weatherStarUrl(true)}
+                    title={`WeatherStar 4000+ forecast for ${PLACE}`}
+                    allow="fullscreen"
+                    referrerpolicy="no-referrer"></iframe>
+            </div>
+        </div>
+
+        <div class="tiles">
+            <a class="panel tile" href={`https://radar.weather.gov/station/${RADAR_STATION}/standard`}>
+                <div class="panel-header"><span>{RADAR_STATION} Radar</span><span class="tile-sub">loop</span></div>
+                <div class="tile-img">
+                    <img src={`https://radar.weather.gov/ridge/standard/${RADAR_STATION}_loop.gif`} alt={`${RADAR_STATION} radar loop`} data-refresh>
+                </div>
+            </a>
+            <a class="panel tile" href="https://www.spc.noaa.gov/products/outlook/day1otlk.html">
+                <div class="panel-header"><span>SPC Day 1</span><span class="tile-sub">outlook</span></div>
+                <div class="tile-img">
+                    <img src="https://www.spc.noaa.gov/products/outlook/day1otlk.png" alt="Storm Prediction Center Day 1 convective outlook map" data-refresh>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <div class="links-col">
+        <div class="links-scroll">
+            <div id="app" class="grid">
+                {sections.map((section) => (
+                    <section class="panel card">
+                        <div class="panel-header">
+                            <span>{section.title}</span>
+                            <span class="count">{section.links.length}</span>
+                        </div>
+                        <div class="links">
+                            {section.links.map((link) => (
+                                <a
+                                    class="link"
+                                    href={link.url}
+                                    data-url={link.url}
+                                    data-name={link.name}
+                                    data-search={[link.name, hostOf(link.url), section.title].join(' ').toLowerCase()}>
+                                    <img class="favicon" src={favicon(link.url)} alt="" width="20" height="20" loading="lazy" data-initial={initial(link.name)}>
+                                    <span class="link-name">{link.name}</span>
+                                </a>
+                            ))}
+                        </div>
+                    </section>
+                ))}
+            </div>
+            <p class="no-results" id="no-results" hidden>No matches. Press Esc to clear the search.</p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <button type="button" class="chip" data-action="cycle-theme" id="theme-btn">Theme: WeatherStar</button>
+    <span class="hint"><kbd>/</kbd> search &nbsp;·&nbsp; <kbd>Enter</kbd> open top match &nbsp;·&nbsp; <kbd>1</kbd>–<kbd>6</kbd> most used &nbsp;·&nbsp; <kbd>Esc</kbd> clear</span>
+    <a class="chip" href="https://github.com/russguill/linkpage/edit/main/src/data/links.json" title="Edit links on GitHub">✎ Edit links</a>
+</footer>
+
+<script>
+    import '../scripts/dashboard';
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+[
+  {
+    "title": "News & Home Theater",
+    "links": [
+      {
+        "name": "The Digital Bits",
+        "url": "http://www.thedigitalbits.com/"
+      },
+      {
+        "name": "Google News",
+        "url": "https://news.google.com/"
+      },
+      {
+        "name": "MacRumors",
+        "url": "http://www.macrumors.com/"
+      },
+      {
+        "name": "9 to 5 Mac",
+        "url": "http://9to5mac.com/"
+      }
+    ]
+  },
+  {
+    "title": "Social, Search, Web Dev",
+    "links": [
+      {
+        "name": "Facebook",
+        "url": "https://www.facebook.com/"
+      },
+      {
+        "name": "Twitter",
+        "url": "https://www.twitter.com/"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/feed/"
+      },
+      {
+        "name": "Bing",
+        "url": "https://www.bing.com/"
+      },
+      {
+        "name": "Hostrocket Admin",
+        "url": "https://rs1.hostrocket.com:2222/"
+      }
+    ]
+  },
+  {
+    "title": "Weather Command",
+    "links": [
+      {
+        "name": "Wunderground - LNK",
+        "url": "https://www.wunderground.com/forecast/KLNK"
+      },
+      {
+        "name": "Pivotal Weather - HRRR",
+        "url": "https://www.pivotalweather.com/model.php?m=hrrr&p=refcmp&r=us_c&dpdt=&mc="
+      },
+      {
+        "name": "Day 1 Convective Outlook",
+        "url": "https://www.spc.noaa.gov/products/outlook/day1otlk.html"
+      },
+      {
+        "name": "Weather.gov",
+        "url": "http://forecast.weather.gov/MapClick.php?lat=40.8541169&lon=-96.71729069999998&site=all&smap=1&searchresult=Lincoln%2C%20NE%2068521%2C%20USA#.V4REWZMrI_V"
+      },
+      {
+        "name": "Weather.com Forecast",
+        "url": "https://weather.com/weather/today/l/9fe83f9f2876292fda35ad46dcff2952ca1eae89809681950d0fc019c7f7b648"
+      },
+      {
+        "name": "WeatherWise Map",
+        "url": "https://web.weatherwise.app/#map=7.96/40.688/-96.947&rt=KOAX&rp=REF0"
+      },
+      {
+        "name": "KLNK 72-Hour",
+        "url": "https://forecast.weather.gov/data/obhistory/KLNK.html"
+      },
+      {
+        "name": "Drought.gov",
+        "url": "https://www.drought.gov/states/nebraska"
+      }
+    ]
+  },
+  {
+    "title": "Productivity",
+    "links": [
+      {
+        "name": "Gmail",
+        "url": "https://mail.google.com/mail/u/0/#inbox"
+      },
+      {
+        "name": "Google Drive",
+        "url": "https://drive.google.com/drive/u/0/home"
+      },
+      {
+        "name": "Microsoft 365",
+        "url": "https://www.microsoft365.com/?auth=1"
+      },
+      {
+        "name": "2026 Projects",
+        "url": "https://nebraskaglobal-my.sharepoint.com/my?id=%2Fpersonal%2Frguill%5Fdontpaniclabs%5Fcom%2FDocuments%2FDocuments%2FDPL%2FProjects%2F2026&viewid=980fb53a%2D260c%2D4669%2D9d70%2Dffb8fda4cd6b"
+      },
+      {
+        "name": "DPL Blog",
+        "url": "https://nebraskaglobal-my.sharepoint.com/shared?id=%2Fsites%2FBusinessDevelopment%2FShared%20Documents%2FMarketing%20Team%2FBlog&listurl=https%3A%2F%2Fnebraskaglobal%2Esharepoint%2Ecom%2Fsites%2FBusinessDevelopment%2FShared%20Documents"
+      },
+      {
+        "name": "Proton Mail",
+        "url": "https://mail.proton.me/u/1/inbox"
+      }
+    ]
+  },
+  {
+    "title": "Analytics, Tasks, and More",
+    "links": [
+      {
+        "name": "GA - Don't Panic Labs",
+        "url": "https://analytics.google.com/analytics/web/#/analysis/p345870169"
+      },
+      {
+        "name": "GA - Tenzing",
+        "url": "https://analytics.google.com/analytics/web/#/analysis/p325157150"
+      },
+      {
+        "name": "GA - DD",
+        "url": "https://analytics.google.com/analytics/web/#/analysis/p346138493"
+      },
+      {
+        "name": "Google Search Console",
+        "url": "https://www.google.com/webmasters/tools/home?hl=en"
+      },
+      {
+        "name": "Bing Webmaster Tools",
+        "url": "https://www.bing.com/webmasters/home"
+      },
+      {
+        "name": "Ninety.io",
+        "url": "https://app.ninety.io/home"
+      }
+    ]
+  },
+  {
+    "title": "AI Tools",
+    "links": [
+      {
+        "name": "Gemini",
+        "url": "https://gemini.google.com/"
+      },
+      {
+        "name": "Notebook LM",
+        "url": "https://notebooklm.google.com/"
+      },
+      {
+        "name": "Claude",
+        "url": "https://claude.ai/new"
+      },
+      {
+        "name": "Adobe Firefly",
+        "url": "https://firefly.adobe.com/?promoid=L3XTTKDX&locale=en-US&mv=other&mv2=tab"
+      },
+      {
+        "name": "Copilot",
+        "url": "https://m365.cloud.microsoft/chat/"
+      }
+    ]
+  }
+]

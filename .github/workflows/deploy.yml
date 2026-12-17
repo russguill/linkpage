@@ -1,0 +1,58 @@
+name: Deploy to Hostrocket
+
+# Runs every time something is pushed to main (including edits made on github.com),
+# and can also be started by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Also checks src/data/links.json first. A typo stops the deploy here,
+      # so the live page is never replaced with a broken one.
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH }}
+
+      - name: FTP details missing
+        if: env.HAS_FTP != 'true'
+        run: |
+          echo "::warning::The site built fine, but nothing was uploaded. Add the FTP_SERVER, FTP_USERNAME, and FTP_PASSWORD secrets (Settings > Secrets and variables > Actions), then run this workflow again."
+
+      - name: Upload to Hostrocket
+        if: env.HAS_FTP == 'true'
+        # Pinned to the exact v4.4.0 release so the code that receives your FTP password can't change underneath you.
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
