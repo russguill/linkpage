@@ -76,7 +76,7 @@ jobs:
           code=$(curl -sS -L -o "$body" -D "$headers" -w '%{http_code}' "$SITE_URL")
           echo "HTTP status: $code"
           [ "$code" = "200" ] || { echo "::error::$SITE_URL returned $code"; exit 1; }
-          grep -q '<title>Weather Command</title>' "$body" || { echo "::error::The page loaded, but it isn't the new start page. Check FTP_SERVER_DIR and BASE_PATH."; exit 1; }
+          grep -q 'Link Page</title>' "$body" || { echo "::error::The page loaded, but it isn't the new start page. Check that the FTP account points at the right folder."; exit 1; }
           links=$(grep -o 'class="link"' "$body" | wc -l)
           echo "Links on the live page: $links"
           for h in strict-transport-security content-security-policy x-frame-options x-content-type-options referrer-policy permissions-policy; do

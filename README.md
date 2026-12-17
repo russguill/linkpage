@@ -1,4 +1,4 @@
-# linkpage
+# Russ’s Link Page
 
 Russ's start page: a WeatherStar weather desk, live radar and SPC outlook, NWS alerts, and the sites I use most. Built with [Astro](https://astro.build) and deployed to Hostrocket over FTP by GitHub Actions.
 
